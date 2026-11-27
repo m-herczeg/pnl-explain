@@ -1,0 +1,26 @@
+import pandas as pd
+pd.set_option("display.width", 200)
+pd.set_option("display.max_columns", None)
+
+positions = pd.DataFrame([
+    {"instrument": "ES future", "type": "future", "sous_jacent": "ES",
+     "quantite": 5, "mult": 50, "delta": 1.00, "gamma": 0.0, "vega": 0.0, "theta": 0.0},
+    {"instrument": "ES call 5100", "type": "call", "sous_jacent": "ES",
+     "quantite": 10, "mult": 50, "delta": 0.40, "gamma": 0.004, "vega": 6.0, "theta": -1.5},
+    {"instrument": "Power Q1 future", "type": "future", "sous_jacent": "NORDIC_Q1",
+     "quantite": 10, "mult": 100, "delta": 1.00, "gamma": 0.0, "vega": 0.0, "theta": 0.0},
+    {"instrument": "Power Q1 put 60", "type": "put", "sous_jacent": "NORDIC_Q1",
+     "quantite": -20, "mult": 100, "delta": -0.35, "gamma": 0.03, "vega": 0.12, "theta": -0.02},
+])
+
+marche = pd.DataFrame([
+    {"sous_jacent": "ES", "prix_j1": 5000.0, "prix_j": 5030.0, "vol_j1": 18.0, "vol_j": 17.0},
+    {"sous_jacent": "NORDIC_Q1", "prix_j1": 62.0, "prix_j": 58.5, "vol_j1": 45.0, "vol_j": 50.0},
+])
+
+book = positions.merge(marche, on="sous_jacent")
+
+book["d_prix"] = book["prix_j"] - book["prix_j1"]
+book["d_vol"] = book["vol_j"] - book["vol_j1"]
+
+print(book)

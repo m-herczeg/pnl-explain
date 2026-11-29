@@ -44,4 +44,23 @@ nouveaux = nouveaux.merge(marche, on="sous_jacent")
 nouveaux["pnl_nouveau"] = (nouveaux["prix_j"] - nouveaux["prix_trade"]) * nouveaux["quantite"] * nouveaux["mult"]
 nouveaux["frais"] = abs(nouveaux["quantite"]) * 2.50
 
+synthese = pd.DataFrame({
+    "effet": ["Delta", "Gamma", "Vega", "Theta", "Nouveaux trades", "Frais", "Residu"],
+    "pnl": [
+        book["pnl_delta"].sum(),
+        book["pnl_gamma"].sum(),
+        book["pnl_vega"].sum(),
+        book["pnl_theta"].sum(),
+        nouveaux["pnl_nouveau"].sum(),
+        -nouveaux["frais"].sum(),
+        book["residu"].sum(),
+    ],
+})
+
+total = synthese["pnl"].sum()
+pnl_reel_total = book["pnl_reel"].sum() + nouveaux["pnl_nouveau"].sum() - nouveaux["frais"].sum()
+
+print(f"P&L réel de la journée : {pnl_reel_total} $")
+print(synthese)
+print(f"P&L total de la journée : {total} $")
 print(book[["instrument", "pnl_reel", "pnl_explique", "residu"]])

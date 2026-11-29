@@ -23,4 +23,12 @@ book = positions.merge(marche, on="sous_jacent")
 book["d_prix"] = book["prix_j"] - book["prix_j1"]
 book["d_vol"] = book["vol_j"] - book["vol_j1"]
 
-print(book)
+book = positions.merge(marche, on="sous_jacent")
+
+book["d_prix"] = book["prix_j"] - book["prix_j1"]
+book["d_vol"] = book["vol_j"] - book["vol_j1"]
+
+book["pnl_delta"] = book["delta"] * book["d_prix"] * book["quantite"] * book["mult"]
+
+print(book[["instrument", "quantite", "delta", "d_prix", "pnl_delta"]])
+print(f"Total effet delta : {book['pnl_delta'].sum()} $")

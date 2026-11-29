@@ -23,12 +23,19 @@ book = positions.merge(marche, on="sous_jacent")
 book["d_prix"] = book["prix_j"] - book["prix_j1"]
 book["d_vol"] = book["vol_j"] - book["vol_j1"]
 
-book = positions.merge(marche, on="sous_jacent")
-
-book["d_prix"] = book["prix_j"] - book["prix_j1"]
-book["d_vol"] = book["vol_j"] - book["vol_j1"]
-
 book["pnl_delta"] = book["delta"] * book["d_prix"] * book["quantite"] * book["mult"]
+book["pnl_gamma"] = 0.5 * book["gamma"] * book["d_prix"] ** 2 * book["quantite"] * book["mult"]
+book["pnl_vega"] = book["vega"] * book["d_vol"] * book["quantite"] * book["mult"]
+book["pnl_theta"] = book["theta"] * book["quantite"] * book["mult"]
 
-print(book[["instrument", "quantite", "delta", "d_prix", "pnl_delta"]])
-print(f"Total effet delta : {book['pnl_delta'].sum()} $")
+print(book[["instrument", "pnl_delta", "pnl_gamma", "pnl_vega", "pnl_theta"]])
+
+nouveaux = pd.DataFrame([
+    {"instrument": "ES future", "sous_jacent": "ES", "quantite": 2, "mult": 50, "prix_trade": 5020.0},
+])
+
+nouveaux = nouveaux.merge(marche, on="sous_jacent")
+nouveaux["pnl_nouveau"] = (nouveaux["prix_j"] - nouveaux["prix_trade"]) * nouveaux["quantite"] * nouveaux["mult"]
+nouveaux["frais"] = abs(nouveaux["quantite"]) * 2.50
+
+print(nouveaux[["instrument", "quantite", "prix_trade", "prix_j", "pnl_nouveau", "frais"]])

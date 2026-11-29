@@ -26,7 +26,7 @@ Python tool that explains the daily P&L of a mixed book of futures and options
 | Residual | -23 |
 | **Total** | **4,145** |
 
-The book made 4,145 $, driven by its long delta on ES. Volatility cost 4,200 $:
+The book made 4,145 USD, driven by its long delta on ES. Volatility cost 4,200 USD:
 the book is long vega on ES, where implied vol fell, and short vega on power,
 where it rose. The total residual is only -23 $, but each option shows a
 residual of about 100 $ that offsets the other: residuals must be checked line
@@ -41,6 +41,4 @@ python book.py
 
 ## About
 
-Former CME futures and options trader (2 years) and MSc Finance student at
-Université des Antilles, available from February 2027 for roles in trading,
-risk control in the Nordics.
+Former CME futures and options trader (2 years) and MSc Finance student at Université des Antilles, available from February 2027 for roles in trading, risk control or middle office in the Nordics.

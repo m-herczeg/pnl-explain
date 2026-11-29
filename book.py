@@ -1,4 +1,5 @@
 import pandas as pd
+import matplotlib.pyplot as plt
 pd.set_option("display.width", 200)
 pd.set_option("display.max_columns", None)
 
@@ -64,3 +65,25 @@ print(f"P&L réel de la journée : {pnl_reel_total} $")
 print(synthese)
 print(f"P&L total de la journée : {total} $")
 print(book[["instrument", "pnl_reel", "pnl_explique", "residu"]])
+
+debut = synthese["pnl"].cumsum() - synthese["pnl"]
+
+couleurs = []
+for valeur in synthese["pnl"]:
+    if valeur >= 0:
+        couleurs.append("green")
+    else:
+        couleurs.append("red")
+
+plt.figure(figsize=(10, 5))
+barres = plt.bar(synthese["effet"], synthese["pnl"], bottom=debut, color=couleurs)
+plt.bar_label(barres, fmt="%.0f")
+barre_total = plt.bar("Total", total, color="steelblue")
+plt.bar_label(barre_total, fmt="%.0f")
+plt.axhline(0, color="black", linewidth=0.8)
+plt.ylim(0, 9000)
+plt.title("P&L explain de la journée")
+plt.ylabel("P&L ($)")
+plt.tight_layout()
+plt.savefig("cascade.png")
+plt.show()

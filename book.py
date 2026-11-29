@@ -13,6 +13,9 @@ positions = pd.DataFrame([
      "quantite": -20, "mult": 100, "delta": -0.35, "gamma": 0.03, "vega": 0.12, "theta": -0.02},
 ])
 
+positions["prix_instr_j1"] = [5000.0, 60.0, 62.0, 3.20]
+positions["prix_instr_j"] = [5030.0, 66.5, 58.5, 5.25]
+
 marche = pd.DataFrame([
     {"sous_jacent": "ES", "prix_j1": 5000.0, "prix_j": 5030.0, "vol_j1": 18.0, "vol_j": 17.0},
     {"sous_jacent": "NORDIC_Q1", "prix_j1": 62.0, "prix_j": 58.5, "vol_j1": 45.0, "vol_j": 50.0},
@@ -27,6 +30,9 @@ book["pnl_delta"] = book["delta"] * book["d_prix"] * book["quantite"] * book["mu
 book["pnl_gamma"] = 0.5 * book["gamma"] * book["d_prix"] ** 2 * book["quantite"] * book["mult"]
 book["pnl_vega"] = book["vega"] * book["d_vol"] * book["quantite"] * book["mult"]
 book["pnl_theta"] = book["theta"] * book["quantite"] * book["mult"]
+book["pnl_reel"] = (book["prix_instr_j"] - book["prix_instr_j1"]) * book["quantite"] * book["mult"]
+book["pnl_explique"] = book["pnl_delta"] + book["pnl_gamma"] + book["pnl_vega"] + book["pnl_theta"]
+book["residu"] = book["pnl_reel"] - book["pnl_explique"]
 
 print(book[["instrument", "pnl_delta", "pnl_gamma", "pnl_vega", "pnl_theta"]])
 
@@ -38,4 +44,4 @@ nouveaux = nouveaux.merge(marche, on="sous_jacent")
 nouveaux["pnl_nouveau"] = (nouveaux["prix_j"] - nouveaux["prix_trade"]) * nouveaux["quantite"] * nouveaux["mult"]
 nouveaux["frais"] = abs(nouveaux["quantite"]) * 2.50
 
-print(nouveaux[["instrument", "quantite", "prix_trade", "prix_j", "pnl_nouveau", "frais"]])
+print(book[["instrument", "pnl_reel", "pnl_explique", "residu"]])

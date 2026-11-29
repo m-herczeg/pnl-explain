@@ -28,8 +28,8 @@ Python tool that explains the daily P&L of a mixed book of futures and options
 
 The book made 4,145 USD, driven by its long delta on ES. Volatility cost 4,200 USD:
 the book is long vega on ES, where implied vol fell, and short vega on power,
-where it rose. The total residual is only -23 $, but each option shows a
-residual of about 100 $ that offsets the other: residuals must be checked line
+where it rose. The total residual is only -23 USD, but each option shows a
+residual of about 100 USD that offsets the other: residuals must be checked line
 by line, not only in total.
 
 ## How to run
